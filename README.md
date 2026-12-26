@@ -19,6 +19,8 @@ A Java Spring Boot application designed to manage train coaches, bays, seats, an
 - Coach Entity Management
 - Bidirectional JPA Relationships
 - Save Train and Coach data into MySQL
+- Save Bay data into MySQL
+- REST APIs for Train, Coach and Bay management
 
 ## Planned Features
 
