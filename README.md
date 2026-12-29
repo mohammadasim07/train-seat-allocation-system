@@ -1,6 +1,6 @@
 # Train Seat Allocation System
 
-A Java Spring Boot application designed to manage train coaches, bays, seats, and seat allocation.
+A Java Spring Boot application designed to manage trains, coaches, bays, seats, and seat allocation through RESTful APIs.
 
 ## Tech Stack
 
@@ -10,6 +10,7 @@ A Java Spring Boot application designed to manage train coaches, bays, seats, an
 - Hibernate
 - MySQL
 - Maven
+- Lombok
 - Git & GitHub
 - GitHub Actions (CI/CD - Planned)
 
@@ -17,21 +18,33 @@ A Java Spring Boot application designed to manage train coaches, bays, seats, an
 
 - Train Entity Management
 - Coach Entity Management
+- Bay Entity Management
+- Seat Entity Management
 - Bidirectional JPA Relationships
-- Save Train and Coach data into MySQL
-- Save Bay data into MySQL
-- REST APIs for Train, Coach and Bay management
+- Save Train, Coach, Bay, and Seat data into MySQL
+- REST APIs for Train, Coach, Bay, and Seat management
+- Fetch Train details by ID
+- Fetch Coaches using Train ID
+- DTO-based API responses
+- Hierarchical data navigation design:
+  - Train → Coaches
+  - Coach → Bays
+  - Bay → Seats
+- Basic CRUD functionality under development
 
 ## Planned Features
 
-- Bay Management
-- Seat Management
+- Complete hierarchical GET APIs
+- Seat Availability Management
 - Seat Allocation
 - Passenger Management
 - Booking and Cancellation
-- REST API Development
-- Automated Testing
-- CI/CD Pipeline
+- Input Validation and Exception Handling
+- DTO-based Request and Response Handling
+- Unit Testing with JUnit 5 and Mockito
+- Integration Testing
+- GitHub Actions CI/CD Pipeline
+- Docker Containerization
 - Application Deployment
 
 ## Database Structure
@@ -43,9 +56,23 @@ Train
               └── Seat
 ```
 
+## API Navigation Structure
+
+```text
+GET /api/train/{trainId}
+       |
+       └── GET /api/train/{trainId}/coaches
+                    |
+                    └── GET /api/coach/{coachId}/bays
+                                 |
+                                 └── GET /api/bay/{bayId}/seats
+```
+
 ## Project Status
 
-Currently under development.
+Currently under active development.
+
+Core entity management and initial REST APIs have been implemented. Working on hierarchical data retrieval, DTO implementation, and further backend functionality.
 
 ## Developer
 
