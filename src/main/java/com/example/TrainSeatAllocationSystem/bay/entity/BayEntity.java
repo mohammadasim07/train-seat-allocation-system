@@ -16,7 +16,7 @@ public class BayEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
 
     private int bayNumber;
 
@@ -29,5 +29,4 @@ public class BayEntity {
             cascade = CascadeType.ALL
     )
     private List<SeatEntity> seatList = new ArrayList<>();
-
 }

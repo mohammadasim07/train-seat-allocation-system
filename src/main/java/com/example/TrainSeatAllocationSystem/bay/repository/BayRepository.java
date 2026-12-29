@@ -7,5 +7,4 @@ import java.util.Optional;
 
 public interface BayRepository extends JpaRepository<BayEntity, Long> {
 
-   // public Optional<BayEntity> findByBayId(Long bay);
 }

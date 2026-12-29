@@ -4,6 +4,7 @@ import com.example.TrainSeatAllocationSystem.bay.entity.BayEntity;
 import com.example.TrainSeatAllocationSystem.bay.repository.BayRepository;
 import com.example.TrainSeatAllocationSystem.seat.entity.SeatEntity;
 import com.example.TrainSeatAllocationSystem.seat.repository.SeatRepository;
+import com.example.TrainSeatAllocationSystem.train.entity.TrainEntity;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -21,8 +22,8 @@ public class SeatService {
     private EntityManager entityManager;
 
     @Transactional
-    public void createSeat(SeatEntity seatEntity , Long bay){
-        BayEntity bayEntity = bayRepository.findById(bay)
+    public void createSeat(SeatEntity seatEntity , Long bayId){
+        BayEntity bayEntity = bayRepository.findById(bayId)
                 .orElseThrow(
                         ()->new RuntimeException("Bay not found")
                 );
@@ -30,4 +31,6 @@ public class SeatService {
         bayEntity.getSeatList().add(seatEntity);
         entityManager.persist(seatEntity);
     }
+
+
 }

@@ -16,11 +16,11 @@ public class SeatEntity {
     private Long id;
 
     private int seatNo;
-    private String berhtType;
+    private String berthType;
     private boolean available;
 
     @ManyToOne
-    @JoinColumn(name = "bay_no")
+    @JoinColumn(name = "bay_id")
     private BayEntity bay;
 
 }
