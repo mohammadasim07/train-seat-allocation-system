@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.*;
 public class CoachController {
     private CoachService coachService;
 
-    @PostMapping("/{train}")
-    public ResponseEntity<String> createCoach( @PathVariable int train ,@RequestBody CoachEntity coachEntity){
-        coachService.createCoach(coachEntity, train);
+    @PostMapping("/{trainId}")
+    public ResponseEntity<String> createCoach( @PathVariable Long trainId ,@RequestBody CoachEntity coachEntity){
+        coachService.createCoach(coachEntity, trainId);
         return ResponseEntity.ok("Done coach");
     }
 }

@@ -21,8 +21,8 @@ public class BayService {
 
 
     @Transactional
-    public void createBay(BayEntity bayEntity , String coachNo){
-        CoachEntity coach = coachRepository.findByCoachName(coachNo).orElseThrow(
+    public void createBay(BayEntity bayEntity , Long coachId){
+        CoachEntity coach = coachRepository.findById(coachId).orElseThrow(
                 ()->new RuntimeException("Coach not found")
         );
         bayEntity.setCoach(coach);

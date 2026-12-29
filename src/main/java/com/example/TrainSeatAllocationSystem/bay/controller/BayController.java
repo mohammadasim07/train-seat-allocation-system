@@ -14,9 +14,9 @@ public class BayController {
     private BayService bayService;
 
 
-    @PostMapping("/{coachNo}")
-    public ResponseEntity<String> createBay(@RequestBody BayEntity bayEntity, @PathVariable String coachNo){
-        bayService.createBay(bayEntity, coachNo);
+    @PostMapping("/{coachId}")
+    public ResponseEntity<String> createBay(@RequestBody BayEntity bayEntity, @PathVariable Long coachId){
+        bayService.createBay(bayEntity, coachId);
         return ResponseEntity.ok("Bay created done");
     }
 

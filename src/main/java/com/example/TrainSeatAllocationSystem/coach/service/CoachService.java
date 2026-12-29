@@ -21,14 +21,14 @@ public class CoachService {
     private TrainRepository trainRepository;
 
     @Transactional
-    public void createCoach(CoachEntity coachEntity, int train){
-        TrainEntity trainEntity = trainRepository.findByTrainNo(train)
+    public void createCoach(CoachEntity coachEntity, Long trainId){
+        TrainEntity trainEntity = trainRepository.findById(trainId)
                 .orElseThrow(
                         ()->new RuntimeException("Train not found")
                 );
         coachEntity.setTrain(trainEntity);
         trainEntity.getCoaches().add(coachEntity);
-        entityManager.persist(coachEntity);
+        coachRepository.save(coachEntity);
     }
 
 }

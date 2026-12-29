@@ -8,5 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface TrainRepository extends JpaRepository<TrainEntity, Long> {
-    Optional<TrainEntity> findByTrainNo(int trainNo);
+
 }

@@ -8,5 +8,4 @@ import java.util.Optional;
 
 @Repository
 public interface CoachRepository extends JpaRepository<CoachEntity , Long> {
-    Optional<CoachEntity> findByCoachName(String CoachName);
 }
