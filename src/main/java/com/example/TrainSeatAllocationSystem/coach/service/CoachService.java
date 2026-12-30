@@ -1,6 +1,7 @@
 package com.example.TrainSeatAllocationSystem.coach.service;
 
 
+import com.example.TrainSeatAllocationSystem.bay.dtos.BayResponseDto;
 import com.example.TrainSeatAllocationSystem.coach.entity.CoachEntity;
 import com.example.TrainSeatAllocationSystem.coach.repository.CoachRepository;
 import com.example.TrainSeatAllocationSystem.train.entity.TrainEntity;
@@ -10,6 +11,7 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -31,4 +33,20 @@ public class CoachService {
         coachRepository.save(coachEntity);
     }
 
+
+    public List<BayResponseDto> getBays(Long coachId) {
+
+        CoachEntity coach = coachRepository.findById(coachId)
+                .orElseThrow(() ->
+                        new RuntimeException("Coach not found")
+                );
+
+        return coach.getBayList()
+                .stream()
+                .map(bay -> new BayResponseDto(
+                        bay.getId(),
+                        bay.getBayNumber()
+                ))
+                .toList();
+    }
 }

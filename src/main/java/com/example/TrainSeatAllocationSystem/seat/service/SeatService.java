@@ -18,8 +18,7 @@ public class SeatService {
 
     private SeatRepository seatRepository;
     private BayRepository bayRepository;
-    @PersistenceContext
-    private EntityManager entityManager;
+
 
     @Transactional
     public void createSeat(SeatEntity seatEntity , Long bayId){
@@ -29,7 +28,7 @@ public class SeatService {
                 );
         seatEntity.setBay(bayEntity);
         bayEntity.getSeatList().add(seatEntity);
-        entityManager.persist(seatEntity);
+       seatRepository.save(seatEntity);
     }
 
 
