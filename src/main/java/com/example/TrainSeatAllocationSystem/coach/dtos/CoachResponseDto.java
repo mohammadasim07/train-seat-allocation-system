@@ -13,4 +13,5 @@ public class CoachResponseDto {
     private Long id;
 
     private String coachName;
+    private int trainNumber;
 }

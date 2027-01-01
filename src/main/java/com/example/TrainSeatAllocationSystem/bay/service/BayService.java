@@ -1,6 +1,7 @@
 package com.example.TrainSeatAllocationSystem.bay.service;
 
 
+import com.example.TrainSeatAllocationSystem.bay.dtos.BayRequestDto;
 import com.example.TrainSeatAllocationSystem.bay.dtos.BayResponseDto;
 import com.example.TrainSeatAllocationSystem.bay.entity.BayEntity;
 import com.example.TrainSeatAllocationSystem.bay.repository.BayRepository;
@@ -28,13 +29,16 @@ public class BayService {
 
 
     @Transactional
-    public void createBay(BayEntity bayEntity , Long coachId){
+    public BayResponseDto createBay(BayRequestDto bay , Long coachId){
         CoachEntity coach = coachRepository.findById(coachId).orElseThrow(
                 ()->new RuntimeException("Coach not found")
         );
+
+        BayEntity bayEntity = bayRequestDto(bay);
         bayEntity.setCoach(coach);
         coach.getBayList().add(bayEntity);
         bayRepository.save(bayEntity);
+        return bayResponseDto(bayEntity);
     }
 
     public List<SeatResponseDto> getSeat(Long bayId){
@@ -53,7 +57,17 @@ public class BayService {
     }
 
 
+    private BayEntity bayRequestDto(BayRequestDto bay){
+        BayEntity bayEntity = new BayEntity();
+        bayEntity.setBayNumber(bay.getBayNumber());
+        return bayEntity;
+    }
 
-
+    private BayResponseDto bayResponseDto(BayEntity bayEntity){
+        BayResponseDto bayResponseDto = new BayResponseDto();
+        bayResponseDto.setBayNumber(bayEntity.getBayNumber());
+        bayResponseDto.setId(bayEntity.getId());
+        return bayResponseDto;
+    }
 
 }

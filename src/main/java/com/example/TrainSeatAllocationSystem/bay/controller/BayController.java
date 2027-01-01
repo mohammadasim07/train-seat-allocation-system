@@ -1,11 +1,15 @@
 package com.example.TrainSeatAllocationSystem.bay.controller;
 
 
+import com.example.TrainSeatAllocationSystem.bay.dtos.BayRequestDto;
+import com.example.TrainSeatAllocationSystem.bay.dtos.BayResponseDto;
 import com.example.TrainSeatAllocationSystem.bay.entity.BayEntity;
+import com.example.TrainSeatAllocationSystem.bay.repository.BayRepository;
 import com.example.TrainSeatAllocationSystem.bay.service.BayService;
 import com.example.TrainSeatAllocationSystem.seat.dtos.SeatResponseDto;
 import com.example.TrainSeatAllocationSystem.seat.entity.SeatEntity;
 import com.example.TrainSeatAllocationSystem.seat.repository.SeatRepository;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,9 +24,8 @@ public class BayController {
 
 
     @PostMapping("/{coachId}")
-    public ResponseEntity<String> createBay(@RequestBody BayEntity bayEntity, @PathVariable Long coachId){
-        bayService.createBay(bayEntity, coachId);
-        return ResponseEntity.ok("Bay created done");
+    public ResponseEntity<BayResponseDto> createBay(@Valid @RequestBody BayRequestDto bay, @PathVariable Long coachId){
+        return ResponseEntity.ok( bayService.createBay(bay, coachId));
     }
 
     @GetMapping("/{bayId}/seats")
