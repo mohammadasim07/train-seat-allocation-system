@@ -2,11 +2,14 @@ package com.example.TrainSeatAllocationSystem.train.controller;
 
 
 import com.example.TrainSeatAllocationSystem.coach.dtos.CoachResponseDto;
+import com.example.TrainSeatAllocationSystem.train.dtos.TrainRequestDto;
 import com.example.TrainSeatAllocationSystem.train.dtos.TrainResponseDto;
 import com.example.TrainSeatAllocationSystem.train.entity.TrainEntity;
 import com.example.TrainSeatAllocationSystem.train.service.TrainService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +22,7 @@ public class TrainController {
     private TrainService trainService;
 
     @PostMapping
-    public ResponseEntity<TrainEntity> createTrane(@RequestBody TrainEntity trainEntity){
+    public ResponseEntity<TrainEntity> createTrane(@Valid @RequestBody TrainRequestDto trainEntity){
 
         return ResponseEntity.ok(trainService.createTrain(trainEntity));
     }
